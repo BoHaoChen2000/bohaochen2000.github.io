@@ -1,0 +1,15 @@
+{{ $context := .context }}{{ $all := .entries }}
+{{ range slice "journal" "preprint" "thesis" "talk" "poster" "project" }}
+{{ $kind := . }}{{ $entries := where $all "kind" . }}{{ if $entries }}
+  <div class="publication-group"><h3>{{ i18n (printf "kind_%s" $kind) }}</h3><ol class="publications">
+    {{ range sort $entries "year" "desc" }}
+    <li id="{{ .id }}"{{ if .fixture }} data-fixture="true"{{ end }}><div class="publication-year">{{ .year }}</div><div>
+      <div class="publication-labels"><span>{{ i18n (printf "kind_%s" .kind) }}</span><span class="status">{{ i18n (printf "status_%s" .status) }}</span></div>
+      <h4>{{ .title }}</h4><p class="authors">{{ delimit .authors ", " }}</p>{{ with .venue }}<p class="venue">{{ . }}</p>{{ end }}
+      {{ with .notes }}{{ with index . $context.Language.Lang }}<p>{{ . }}</p>{{ end }}{{ end }}
+      <div class="publication-links">{{ range $key, $url := .links }}{{ with $url }}<a href="{{ strings.TrimPrefix "/" . | relURL }}">{{ i18n (printf "link_%s" $key) }}</a>{{ end }}{{ end }}</div>
+      {{ with .bibtex }}<details class="bibtex"><summary>BibTeX</summary><pre><code>{{ . }}</code></pre></details>{{ end }}
+    </div></li>
+    {{ end }}
+  </ol></div>
+{{ end }}{{ end }}

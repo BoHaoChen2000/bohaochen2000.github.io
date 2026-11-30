@@ -1,0 +1,1 @@
+{{ $home := false }}{{ range .Sites }}{{ with .GetPage "common-home" }}{{ $home = . }}{{ end }}{{ end }}{{ return $home }}

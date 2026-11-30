@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{ if not .Slug }}{{ errorf "%s: stable slug is required" .File.Path }}{{ end }}
+{{ if not .TranslationKey }}{{ errorf "%s: translationKey is required" .File.Path }}{{ end }}
+{{ if and (not .Site.Params.preview) (or .Params.fixture .Params.placeholder) }}{{ errorf "%s: fixture/placeholder cannot enter production" .File.Path }}{{ end }}
+{{ $section := partial "section-destination.html" .CurrentSection }}
+{{ $author := dict "text" .Params.author "code" .Language.LanguageCode }}
+{{ if not .Params.author }}{{ $author = partial "profile-text.html" (dict "values" (partial "profile.html" .).name "page" .) }}{{ end }}
+<article class="article wrapper {{ .Section }}"{{ if .Params.fixture }} data-fixture="true"{{ end }}>
+  <header class="article-heading">
+    {{ with $section }}<a class="eyebrow" href="{{ .url }}">← {{ .page.Title }}</a>{{ end }}
+    {{ with .Params.format }}<p class="format-label">{{ i18n (printf "format_%s" .) }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ if and .Params.byline $author.text }}<p class="article-byline">{{ i18n "author" }} <span lang="{{ $author.code }}">{{ $author.text }}</span></p>{{ end }}
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+    <div class="article-meta">{{ if not .Date.IsZero }}<span>{{ i18n "publishedOn" }} {{ partial "date.html" (dict "date" .Date "lang" .Language.Lang) }}</span>{{ end }}{{ if and (not .Lastmod.IsZero) (ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }}<span>{{ i18n "updatedOn" }} {{ partial "date.html" (dict "date" .Lastmod "lang" .Language.Lang) }}</span>{{ end }}<span>{{ i18n (printf "lang_%s" .Language.Lang) }}</span>{{ with .Params.nature }}<span>{{ . }}</span>{{ end }}{{ if .Params.archived }}<span class="status">{{ i18n "archived" }}</span>{{ else }}{{ with .Params.status }}<span class="status">{{ . }}</span>{{ end }}{{ end }}</div>
+    {{ with .Params.originalPublication }}<p class="original-publication">{{ i18n "originalPublication" }}{{ . }}</p>{{ end }}
+    {{ with .Params.role }}<p>{{ i18n "role" }}{{ . }}{{ with $.Params.term }} · {{ . }}{{ end }}</p>{{ end }}
+    {{ if not (partial "translations.html" .) }}<p class="translation-notice">{{ i18n (printf "only_%s" .Language.Lang) }} {{ i18n "sectionNotTranslation" }}</p>{{ end }}
+    {{ if .Params.fixture }}<p class="fixture-notice">{{ i18n "fixtureNotice" }}</p>{{ end }}
+  </header>
+  {{ with .GetTerms "topics" }}<nav class="topic-links" aria-label="{{ i18n "topics" }}">{{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</nav>{{ end }}
+  {{ if and .Params.toc (ne .Section "writing") }}<details class="toc"><summary>{{ i18n "contents" }}</summary>{{ .TableOfContents }}</details>{{ end }}
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{ if or .Params.workDate .Params.copyright }}<div class="work-colophon">
+    {{ with .Params.workDate }}<p class="work-date">{{ $.Params.workDateLabel | default (i18n "workDate") }}：{{ . }}</p>{{ end }}
+    {{ if and .Params.copyright $author.text }}<p class="work-copyright">© <span lang="{{ $author.code }}">{{ $author.text }}</span> · {{ i18n "allRightsReserved" }}</p>{{ end }}
+  </div>{{ end }}
+  {{ with .Params.links }}<nav class="resource-links" aria-label="{{ i18n "links" }}">{{ range . }}<a href="{{ .url | relURL }}">{{ .label }} ↗</a>{{ end }}</nav>{{ end }}
+  {{ with .Params.externalURL }}<p class="external-publication"><a class="text-link" href="{{ . }}">{{ i18n "readExternal" }} ↗</a></p>{{ end }}
+  {{ partial "relations.html" . }}
+  <footer class="article-end"><span aria-hidden="true">✳</span>{{ with $section }}<a href="{{ .url }}">{{ i18n "backTo" }}{{ .page.Title }} ↑</a>{{ end }}</footer>
+</article>
+{{ end }}

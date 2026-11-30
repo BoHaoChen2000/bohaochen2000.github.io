@@ -1,0 +1,30 @@
+{{ define "main" }}
+<div class="wrapper section-page">
+  {{ if .Params.overview }}{{ $overview := partial "section-destination.html" . }}<a class="collection-parent eyebrow" href="{{ $overview.url }}">← {{ $overview.page.Title }}</a>{{ end }}
+  <header class="page-heading"><p class="eyebrow">{{ i18n "collection" }}</p><h1>{{ .Title }}</h1>{{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}</header>
+  {{ if eq .Section "about" }}
+    {{ $profile := partial "profile.html" . }}
+    <div class="about-layout"><div class="prose"><h2>{{ index $profile.name .Language.Lang | default (i18n "profile") }}</h2>
+      {{ range $fieldName := slice "role" "affiliation" "research" "intro" }}
+      {{ $field := partial "profile-text.html" (dict "values" (index $profile $fieldName) "page" $) }}
+      {{ with $field.text }}{{ if eq $fieldName "research" }}<div class="profile-research"><p>{{ $.Site.Params.researchLabel }}</p><div lang="{{ $field.code }}">{{ partial "research-interests.html" . }}</div></div>{{ else }}<p lang="{{ $field.code }}">{{ if $field.fallback }}<span class="language-label" lang="{{ $.Language.LanguageCode }}">{{ i18n "originalText" }} · {{ i18n (printf "lang_%s" $field.lang) }} — </span>{{ end }}{{ . }}</p>{{ end }}{{ end }}
+      {{ end }}
+      {{ .Content }}
+    </div>{{ if or $profile.email $profile.cv $profile.links }}<aside class="about-contact"><p class="eyebrow">{{ i18n "cvContact" }}</p>{{ partial "contact.html" . }}</aside>{{ end }}</div>
+  {{ else }}
+    {{ partial "section-intro.html" . }}
+    {{ if eq .Kind "taxonomy" }}
+      <ul class="topic-index">{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+    {{ else }}
+      {{ if eq .Section "research" }}{{ partial "publications.html" . }}{{ end }}
+      {{ $pages := partial "section-pages.html" (dict "page" . "section" .Section) }}
+      {{ if eq .Kind "term" }}{{ $pages = where (partial "content-pages.html" .) "Params.topics" "intersect" (slice .Data.Term) }}{{ end }}
+      {{ if $pages }}<section aria-labelledby="entries-title"><div class="section-heading"><h2 id="entries-title">{{ i18n "entries" }}</h2></div>
+        {{ if eq .Section "teaching" }}{{ range $pages.GroupByParam "courseYear" "desc" }}<h3 class="year-heading">{{ .Key }}</h3>{{ partial "entry-list.html" (dict "pages" .Pages "context" $) }}{{ end }}
+        {{ else }}{{ partial "entry-list.html" (dict "pages" $pages "context" .) }}{{ end }}
+      </section>{{ else }}{{ if ne .Kind "term" }}<p class="empty-state">{{ i18n "emptyEntries" }}</p>{{ end }}{{ end }}
+      {{ partial "relations.html" . }}
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,5 @@
+{{ $profile := partial "profile.html" . }}
+<footer class="site-footer wrapper">
+  <div><a class="footer-title" href="{{ "" | relURL }}">{{ index $profile.name .Language.Lang | default .Site.Title }}</a><p>{{ i18n "footerNote" }}</p></div>
+  <div class="footer-links"><a href="{{ "" | relURL }}">{{ i18n "commonHome" }}</a><a href="#main">{{ i18n "backTop" }} ↑</a></div>
+</footer>

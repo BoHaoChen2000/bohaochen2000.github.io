@@ -1,0 +1,11 @@
+{{ $items := slice }}{{ $page := . }}{{ $home := partial "common-home-page.html" . }}
+{{ range .Site.Data.navigation }}
+  {{ $dest := $home }}{{ if ne .page "/" }}{{ $dest = $page.Site.GetPage .page }}{{ end }}
+  {{ $visible := true }}
+  {{ if .whenContent }}
+    {{ if eq .page "topics" }}{{ $visible = gt (len $page.Site.Taxonomies.topics) 0 }}
+    {{ else }}{{ $visible = gt (len (partial "section-pages.html" (dict "page" $page "section" .page))) 0 }}{{ end }}
+  {{ end }}
+  {{ if and $dest $visible }}{{ $items = $items | append (dict "config" . "page" $dest) }}{{ end }}
+{{ end }}
+{{ return $items }}

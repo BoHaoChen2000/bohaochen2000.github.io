@@ -1,0 +1,6 @@
+{
+  "\\RR": "\\mathbb{R}",
+  "\\NN": "\\mathbb{N}",
+  "\\vect": "\\mathbf{#1}",
+  "\\dd": "\\mathrm{d}"
+}

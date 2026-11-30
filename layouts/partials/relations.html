@@ -1,0 +1,6 @@
+{{ $page := . }}{{ $all := partial "content-pages.html" . }}{{ $related := slice }}
+{{ range .Params.related }}{{ $id := . }}{{ $found := false }}{{ range $all }}{{ if eq .TranslationKey $id }}{{ $found = true }}{{ $related = $related | append . }}{{ end }}{{ end }}{{ if not $found }}{{ errorf "%s: related content not found: %s" $page.Path $id }}{{ end }}{{ end }}
+{{ if $related }}<section class="related-content"><h2>{{ i18n "related" }}</h2>{{ partial "entry-list.html" (dict "pages" $related "context" .) }}</section>{{ end }}
+{{ $publications := partial "publication-data.html" . }}{{ $refs := slice }}
+{{ range .Params.publicationRefs }}{{ $id := . }}{{ $found := false }}{{ range $publications }}{{ if eq .id $id }}{{ $found = true }}{{ $refs = $refs | append . }}{{ end }}{{ end }}{{ if not $found }}{{ errorf "%s: publication reference not found: %s" $page.Path $id }}{{ end }}{{ end }}
+{{ if $refs }}<section class="related-publications"><h2>{{ i18n "publications" }}</h2>{{ partial "publication-list.html" (dict "entries" $refs "context" .) }}</section>{{ end }}

@@ -1,0 +1,10 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>{{ .Title }} · {{ .Site.Title }}</title><link>{{ if .IsHome }}{{ "" | absURL }}{{ else }}{{ .Permalink }}{{ end }}</link><description>{{ .Description }}</description><language>{{ .Site.Language.LanguageCode }}</language>
+{{ with .OutputFormats.Get "RSS" }}<atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml"/>{{ end }}
+{{ $pages := .RegularPagesRecursive }}{{ if .IsHome }}{{ $pages = .Site.RegularPages }}{{ end }}
+{{ $pages = where $pages "Params.commonHome" "ne" true }}
+{{ range first 30 $pages.ByDate.Reverse }}
+<item><title>{{ .Title }}</title><link>{{ .Permalink }}</link><guid>{{ .Permalink }}</guid>{{ if not .Date.IsZero }}<pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>{{ end }}{{ with .Description }}<description>{{ . }}</description>{{ end }}</item>
+{{ end }}
+</channel></rss>

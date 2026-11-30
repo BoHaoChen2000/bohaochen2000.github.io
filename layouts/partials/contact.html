@@ -1,0 +1,6 @@
+{{ $profile := partial "profile.html" . }}
+{{ if or $profile.cv $profile.email $profile.links }}<div class="contact-links">
+{{ with $profile.cv }}<a href="{{ strings.TrimPrefix "/" . | relURL }}">{{ i18n "downloadCV" }}{{ with $profile.cvLanguage }} · {{ i18n (printf "lang_%s" .) }}{{ end }}{{ if $profile.fixture }} · {{ i18n "sample" }}{{ end }} ↗</a>{{ end }}
+{{ with $profile.email }}<div class="email-contact"><a href="mailto:{{ . }}">{{ i18n "contact" }} ↗</a><span class="email-address">{{ . }}</span></div>{{ end }}
+{{ range $profile.links }}<a href="{{ .url }}">{{ .label }} ↗</a>{{ end }}
+</div>{{ end }}

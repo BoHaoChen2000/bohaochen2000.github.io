@@ -1,0 +1,2 @@
+{{ $pages := where (partial "content-pages.html" .page) "Section" .section }}
+{{ return (sort $pages "Date" "desc") }}

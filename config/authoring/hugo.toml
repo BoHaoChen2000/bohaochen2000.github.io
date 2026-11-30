@@ -1,0 +1,4 @@
+disableKinds = ['rss', 'taxonomy', 'term']
+
+[params]
+preview = true

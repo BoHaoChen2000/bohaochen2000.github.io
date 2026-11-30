@@ -1,0 +1,14 @@
+{{ $page := . }}{{ $pages := partial "content-pages.html" . }}
+{{ range .Site.Data.home.blocks }}
+  {{ $block := . }}{{ $selected := slice }}{{ $keys := slice }}
+  {{ range .items }}{{ $id := . }}{{ $found := false }}{{ range $pages }}{{ if eq .TranslationKey $id }}{{ $found = true }}{{ $selected = $selected | append . }}{{ $keys = $keys | append $id }}{{ end }}{{ end }}{{ if not $found }}{{ errorf "Home selection not found: %s" $id }}{{ end }}{{ end }}
+  {{ $featured := slice }}{{ range $pages }}{{ if and .Params.featured (eq (.Params.homeBlock | default "selected") $block.id) (not (in $keys .TranslationKey)) }}{{ $featured = $featured | append . }}{{ end }}{{ end }}
+  {{ range sort $featured "Params.featuredOrder" "asc" }}{{ $selected = $selected | append . }}{{ end }}
+  {{ $pubs := partial "publication-data.html" $page }}{{ $selectedPubs := slice }}{{ range $pubs }}{{ if in $block.publications .id }}{{ $selectedPubs = $selectedPubs | append . }}{{ end }}{{ end }}
+  {{ if ne (len $selectedPubs) (len .publications) }}{{ errorf "Home publication reference missing in block %s" .id }}{{ end }}
+  {{ if or $selected $selectedPubs }}<section class="home-block" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
+    <div class="section-heading"><h2 id="{{ .id }}-title">{{ index .title $page.Language.Lang }}{{ if $page.Params.commonHome }} <span lang="zh-Hant">／{{ .title.zh }}</span>{{ end }}</h2></div>
+    {{ if $selected }}{{ partial "entry-list.html" (dict "pages" $selected "context" $page) }}{{ end }}
+    {{ if $selectedPubs }}{{ partial "publication-list.html" (dict "entries" $selectedPubs "context" $page) }}{{ end }}
+  </section>{{ end }}
+{{ end }}

@@ -1,0 +1,6 @@
+{{ $profile := partial "profile.html" . }}
+<header class="site-header wrapper">
+  <a class="wordmark" href="{{ "" | relURL }}" aria-label="{{ i18n "commonHome" }}"><img class="site-mark" src="{{ "favicon.svg" | relURL }}" alt="{{ i18n "siteMark" }}" width="32" height="32"><span>{{ i18n "siteWordmark" (dict "Name" (index $profile.name .Language.Lang | default .Site.Title)) }}</span></a>
+  {{ partial "languages.html" . }}
+  <nav class="main-nav" aria-label="{{ i18n "navigation" }}">{{ partial "navigation.html" . }}</nav>
+</header>

@@ -1,0 +1,311 @@
+{
+  "home": {
+    "other": "Home"
+  },
+  "research": {
+    "other": "Research"
+  },
+  "teaching": {
+    "other": "Teaching"
+  },
+  "writing": {
+    "other": "Writing"
+  },
+  "notes": {
+    "other": "Notes"
+  },
+  "about": {
+    "other": "About"
+  },
+  "skip": {
+    "other": "Skip to content"
+  },
+  "navigation": {
+    "other": "Main navigation"
+  },
+  "language": {
+    "other": "Language"
+  },
+  "preview": {
+    "other": "LOCAL PREVIEW"
+  },
+  "previewNotice": {
+    "other": "Local preview · Not published"
+  },
+  "footerNote": {
+    "other": "Research, writing, and remaining questions."
+  },
+  "siteMark": {
+    "other": "Cypress leaf mark"
+  },
+  "siteWordmark": {
+    "other": "{{ .Name }}'s Personal Website"
+  },
+  "subscribe": {
+    "other": "Subscribe"
+  },
+  "backTop": {
+    "other": "Back to top"
+  },
+  "homeEyebrow": {
+    "other": "A space for thought & expression"
+  },
+  "heroOne": {
+    "other": "Research,"
+  },
+  "heroTwo": {
+    "other": "writing &"
+  },
+  "heroThree": {
+    "other": "open questions."
+  },
+  "homeIntro": {
+    "other": "A collection of research, teaching, literary work, and notes — each with a place of its own."
+  },
+  "aboutLink": {
+    "other": "About & background"
+  },
+  "explore": {
+    "other": "Explore the collection"
+  },
+  "researchIntro": {
+    "other": "Questions, publications, and conversations."
+  },
+  "teachingIntro": {
+    "other": "Courses, materials, and shared learning."
+  },
+  "writingIntro": {
+    "other": "Literary work in its original voice."
+  },
+  "notesIntro": {
+    "other": "Ideas, observations, and works in progress."
+  },
+  "languagesNote": {
+    "other": "English & 繁體中文. Individual pieces may be available in their original language only."
+  },
+  "fromCollection": {
+    "other": "From the collection"
+  },
+  "selected": {
+    "other": "Selected work"
+  },
+  "noSelected": {
+    "other": "Selected work will appear here when available."
+  },
+  "pendingTitle": {
+    "other": "A home, ready for your work."
+  },
+  "pendingCopy": {
+    "other": "Your display name, bilingual introduction, public contact or CV, and first pieces can be added here. Nothing on this page asserts a personal biography."
+  },
+  "readingSample": {
+    "other": "Chinese reading specimen"
+  },
+  "mathSample": {
+    "other": "Mathematics specimen"
+  },
+  "collection": {
+    "other": "Collection"
+  },
+  "profile": {
+    "other": "Profile"
+  },
+  "noBio": {
+    "other": "A biography has not been published yet."
+  },
+  "cvContact": {
+    "other": "Contact"
+  },
+  "noContact": {
+    "other": "Contact details and a CV are not currently available."
+  },
+  "downloadCV": {
+    "other": "Download CV (PDF)"
+  },
+  "contact": {
+    "other": "Email"
+  },
+  "researchEntries": {
+    "other": "Research directions"
+  },
+  "teachingEntries": {
+    "other": "Course archive"
+  },
+  "writingEntries": {
+    "other": "Works"
+  },
+  "notesEntries": {
+    "other": "Notebook"
+  },
+  "researchEmpty": {
+    "other": "Research descriptions will appear here when available."
+  },
+  "teachingEmpty": {
+    "other": "No courses or teaching materials are currently published."
+  },
+  "writingEmpty": {
+    "other": "No literary work is currently published here."
+  },
+  "notesEmpty": {
+    "other": "No notes are currently published."
+  },
+  "publications": {
+    "other": "Scholarly work"
+  },
+  "publicationsEmpty": {
+    "other": "No scholarly entries are currently published."
+  },
+  "lang_en": {
+    "other": "English"
+  },
+  "lang_zh": {
+    "other": "Traditional Chinese"
+  },
+  "readOriginal": {
+    "other": "Read in the original language"
+  },
+  "only_en": {
+    "other": "This article is currently available only in English."
+  },
+  "only_zh": {
+    "other": "This article is currently available only in Traditional Chinese."
+  },
+  "sectionNotTranslation": {
+    "other": "Other language links lead to the section index, not a translation."
+  },
+  "publishedOn": {
+    "other": "On this site"
+  },
+  "updatedOn": {
+    "other": "Revised"
+  },
+  "originalPublication": {
+    "other": "Originally published: "
+  },
+  "role": {
+    "other": "Role: "
+  },
+  "contents": {
+    "other": "On this page"
+  },
+  "fixtureNotice": {
+    "other": "LOCAL FIXTURE — A layout specimen, not the author’s work or biography. Excluded from production."
+  },
+  "readExternal": {
+    "other": "Read at the original publication"
+  },
+  "backTo": {
+    "other": "Back to "
+  },
+  "format_full": {
+    "other": "Full text"
+  },
+  "format_introduction": {
+    "other": "Work introduction"
+  },
+  "format_external": {
+    "other": "External publication"
+  },
+  "equation": {
+    "other": "Equation; scroll horizontally if needed"
+  },
+  "table": {
+    "other": "Table; scroll horizontally if needed"
+  },
+  "kind_journal": {
+    "other": "Journal articles"
+  },
+  "kind_preprint": {
+    "other": "Preprints"
+  },
+  "kind_thesis": {
+    "other": "Theses"
+  },
+  "kind_talk": {
+    "other": "Talks"
+  },
+  "kind_poster": {
+    "other": "Posters"
+  },
+  "kind_project": {
+    "other": "Ongoing research"
+  },
+  "status_published": {
+    "other": "Published"
+  },
+  "status_accepted": {
+    "other": "Accepted"
+  },
+  "status_submitted": {
+    "other": "Submitted"
+  },
+  "status_preprint": {
+    "other": "Preprint"
+  },
+  "status_ongoing": {
+    "other": "In progress"
+  },
+  "status_presented": {
+    "other": "Presented"
+  },
+  "status_completed": {
+    "other": "Completed"
+  },
+  "link_doi": {
+    "other": "DOI"
+  },
+  "link_arxiv": {
+    "other": "arXiv"
+  },
+  "link_url": {
+    "other": "Publication page"
+  },
+  "link_pdf": {
+    "other": "PDF"
+  },
+  "link_code": {
+    "other": "Code"
+  },
+  "link_bibtex": {
+    "other": "Download BibTeX"
+  },
+  "commonHome": {
+    "other": "Home"
+  },
+  "entries": {
+    "other": "Contents"
+  },
+  "emptyEntries": {
+    "other": "No entries are currently published."
+  },
+  "topics": {
+    "other": "Topics"
+  },
+  "related": {
+    "other": "Related content"
+  },
+  "archived": {
+    "other": "Archived"
+  },
+  "sample": {
+    "other": "LOCAL SAMPLE"
+  },
+  "links": {
+    "other": "Links & resources"
+  },
+  "format_summary": {
+    "other": "Introduction only"
+  },
+  "originalText": {
+    "other": "Original text"
+  },
+  "author": {
+    "other": "By"
+  },
+  "workDate": {
+    "other": "Date"
+  },
+  "allRightsReserved": {
+    "other": "All rights reserved."
+  }
+}

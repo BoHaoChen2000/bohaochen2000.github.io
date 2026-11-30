@@ -1,0 +1,25 @@
+.DS_Store
+.tools/
+.cache/
+public/
+preview-public/
+resources/
+.hugo_build.lock
+__pycache__/
+*.pyc
+*.bundle
+.env
+.env.*
+!.env.example
+
+# Local maintenance documents are kept outside the public repository.
+/docs/
+/AGENTS.md
+/PROJECT_BRIEF.md
+/MAINTENANCE.md
+/ARCHITECTURE.md
+/ACCEPTANCE.md
+/REFERENCES.md
+/維護手冊.md
+
+# Only reviewed attachments belong in static/. Original handoff files live outside this repository.

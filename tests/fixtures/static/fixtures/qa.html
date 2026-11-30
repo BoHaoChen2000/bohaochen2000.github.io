@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOCAL FIXTURE — Responsive acceptance harness</title>
+<style>
+*{box-sizing:border-box}body{font:14px/1.6 system-ui;margin:16px;color:#233e37;background:#f8f6f0}h1{font-size:20px}label{display:inline-block;margin:8px 12px 8px 0}button,select{font:inherit;padding:6px}#stage{overflow:hidden;border:1px solid #bac4b6;background:#fff}#visual{transform-origin:top left;border:0;display:block}#testing{position:absolute;left:-10000px;top:0;width:1400px;height:900px;overflow:hidden}.pass{color:#275a33}.fail{color:#a22424}pre{white-space:pre-wrap;font-size:11px}a{color:inherit}output{display:block}
+</style>
+<h1>LOCAL FIXTURE — Responsive & no-script checks</h1>
+<p>Isolated test harness. Iframe viewports test real CSS media queries. CSS zoom tests reflow at 200%; this is not a physical device or browser zoom certification.</p>
+<label>Page <select id="page"><option value="">Bilingual home</option><option value="zh/writing/reading-specimen/">Chinese reading</option><option value="en/notes/math-specimen/">Mathematics</option><option value="en/research/">Research</option><option value="zh/notes/translation-specimen/">Translated article</option></select></label>
+<label>Viewport <select id="width"><option>360</option><option>390</option><option>768</option><option selected>1280</option></select></label>
+<label>CSS zoom <select id="zoom"><option value="1">100%</option><option value="2">200%</option></select></label>
+<button id="run">Run checks</button>
+<output id="summary">Not run</output>
+<div id="stage"><iframe id="visual" title="Selected responsive preview" sandbox="allow-same-origin"></iframe></div>
+<pre id="results"></pre><div id="testing" aria-hidden="true"></div>
+<script>
+const prefix = location.pathname.slice(0, -'fixtures/qa.html'.length);
+const visual = document.getElementById('visual');
+const width = document.getElementById('width');
+const zoom = document.getElementById('zoom');
+const page = document.getElementById('page');
+function show() {
+  const w = Number(width.value);
+  visual.style.width = w + 'px';
+  visual.style.height = '1100px';
+  const scale = Math.min(1, (document.getElementById('stage').clientWidth - 2) / w);
+  visual.style.transform = 'scale(' + scale + ')';
+  document.getElementById('stage').style.height = (1100 * scale) + 'px';
+  visual.onload = () => { visual.contentDocument.documentElement.style.zoom = zoom.value; };
+  visual.src = prefix + page.value;
+}
+for (const control of [page, width, zoom]) control.addEventListener('change', show);
+window.addEventListener('resize', show);
+show();
+async function run() {
+  document.getElementById('summary').textContent = 'Running…';
+  const results = [];
+  const pages = ['', 'en/research/', 'zh/research/', 'en/notes/math-specimen/', 'zh/writing/reading-specimen/'];
+  for (const w of [360, 390, 768, 1280]) {
+    for (const p of pages) {
+      for (const magnification of [1, 2]) {
+        const frame = document.createElement('iframe');
+        frame.width = w; frame.height = 900;
+        frame.setAttribute('sandbox', 'allow-same-origin');
+        const ready = new Promise(resolve => { frame.onload = resolve; });
+        frame.src = prefix + p;
+        document.getElementById('testing').append(frame);
+        await ready;
+        const doc = frame.contentDocument;
+        doc.documentElement.style.zoom = String(magnification);
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const root = doc.documentElement;
+        const body = doc.body;
+        const extent = Math.max(root.scrollWidth, body.scrollWidth);
+        const expected = Math.round(w / magnification);
+        const failures = [];
+        if (extent > expected + 2 && extent > w + 2) failures.push('page overflow ' + extent);
+        // Bounding rectangles are rendered pixels, including CSS zoom.
+        const elements = ['.site-header', '.identity', '.research-summary', '.hero', '.article', '.prose', '.page-heading'];
+        for (const selector of elements) {
+          const element = doc.querySelector(selector);
+          if (element && element.getBoundingClientRect().right > w + 2) failures.push(selector + ' crosses viewport');
+        }
+        if (doc.querySelectorAll('h1').length !== 1) failures.push('heading');
+        if (doc.querySelectorAll('script').length) failures.push('unexpected script');
+        if (p.includes('math-specimen') && doc.querySelectorAll('math').length !== 8) failures.push('math');
+        const assets = Array.from(doc.images).every(img => img.complete && img.naturalWidth > 0);
+        if (!assets) failures.push('image asset');
+        if (!doc.querySelector('link[rel="stylesheet"]').sheet) failures.push('stylesheet');
+        results.push({width:w,zoom:magnification,page:p,pass:failures.length === 0,failures,
+          scrollWidth:extent,clientWidth:root.clientWidth,
+          mathScroll:Array.from(doc.querySelectorAll('.math-block')).map(x=>({width:x.clientWidth,scroll:x.scrollWidth})),
+          tableScroll:Array.from(doc.querySelectorAll('.table-scroll')).map(x=>({width:x.clientWidth,scroll:x.scrollWidth}))});
+        frame.remove();
+      }
+    }
+  }
+  const failed = results.filter(x => !x.pass);
+  document.getElementById('summary').textContent = (failed.length ? 'FAIL ' + failed.length : 'PASS') + ' / ' + results.length + ' viewport cases; scripts disabled inside every iframe.';
+  document.getElementById('summary').className = failed.length ? 'fail' : 'pass';
+  document.getElementById('results').textContent = JSON.stringify(results, null, 2);
+}
+document.getElementById('run').addEventListener('click', run);
+</script>
+</html>

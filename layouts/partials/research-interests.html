@@ -1,0 +1,1 @@
+<ul class="research-interests">{{ range split . ";" }}{{ with trim . " \r\n" }}<li>{{ . }}</li>{{ end }}{{ end }}</ul>

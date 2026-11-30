@@ -1,0 +1,3 @@
+{{ $lang := .Get 0 }}
+{{ if not (in (slice "en" "zh-Hant") $lang) }}{{ errorf "lang shortcode requires en or zh-Hant" }}{{ end }}
+<div lang="{{ $lang }}">{{ .Inner | markdownify }}</div>

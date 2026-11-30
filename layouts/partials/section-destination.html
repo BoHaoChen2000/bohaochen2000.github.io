@@ -1,0 +1,8 @@
+{{ $target := . }}{{ $url := .RelPermalink }}
+{{ with .Params.overview }}
+  {{ with $.Site.GetPage . }}
+    {{ $target = . }}{{ $url = .RelPermalink }}
+    {{ with $.Params.overviewAnchor }}{{ $url = printf "%s#%s" $url . }}{{ end }}
+  {{ else }}{{ errorf "%s: overview page %q not found" $.Path . }}{{ end }}
+{{ end }}
+{{ return (dict "page" $target "url" $url) }}

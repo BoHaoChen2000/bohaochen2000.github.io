@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{ $page := . }}
+{{ $research := .Site.GetPage "research" }}
+{{ $teaching := .Site.GetPage "teaching" }}
+{{ $researchPages := partial "section-pages.html" (dict "page" . "section" "research") }}
+{{ $courses := partial "section-pages.html" (dict "page" . "section" "teaching") }}
+{{ $publications := partial "publication-data.html" . }}
+{{ $researchText := partial "profile-text.html" (dict "values" (partial "profile.html" .).research "page" .) }}
+{{ $hasResearch := and $research (or $researchPages $researchText.text $research.Content) }}
+{{ $hasTeaching := and $teaching (or $courses $teaching.Content) }}
+<div class="wrapper section-page academic-page">
+  <header class="page-heading"><p class="eyebrow">{{ i18n "collection" }}</p><h1>{{ .Title }}</h1>{{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}</header>
+  <nav class="collection-jumps" aria-label="{{ i18n "contents" }}">
+    {{ if $hasResearch }}<a href="#research">{{ $research.Title }}</a>{{ end }}
+    {{ if $publications }}<a href="#publications">{{ i18n "publications" }}</a>{{ end }}
+    {{ if $hasTeaching }}<a href="#teaching">{{ $teaching.Title }}</a>{{ end }}
+  </nav>
+  {{ if $hasResearch }}
+  <section id="research" aria-labelledby="research-title">
+    <div class="section-heading"><h2 id="research-title">{{ $research.Title }}</h2></div>
+    {{ with $researchText.text }}<p class="academic-research-summary">{{ $page.Site.Params.researchLabel }} <span lang="{{ $researchText.code }}">{{ . }}</span></p>{{ end }}
+    {{ partial "section-intro.html" $research }}
+    {{ with $researchPages }}{{ partial "entry-list.html" (dict "pages" . "context" $page) }}{{ end }}
+  </section>
+  {{ end }}
+  {{ if $publications }}{{ partial "publications.html" . }}{{ end }}
+  {{ if $hasTeaching }}
+  <section id="teaching" aria-labelledby="teaching-title">
+    <div class="section-heading"><h2 id="teaching-title">{{ $teaching.Title }}</h2></div>
+    {{ partial "section-intro.html" $teaching }}
+    {{ range $courses.GroupByParam "courseYear" "desc" }}
+      <h3 class="year-heading">{{ .Key }}</h3>
+      {{ partial "entry-list.html" (dict "pages" .Pages "context" $page) }}
+    {{ end }}
+  </section>
+  {{ end }}
+</div>
+{{ end }}

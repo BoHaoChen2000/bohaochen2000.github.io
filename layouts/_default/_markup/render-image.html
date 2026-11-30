@@ -1,0 +1,4 @@
+{{- $url := .Destination -}}
+{{- if hasPrefix $url "/" }}{{ $url = strings.TrimPrefix "/" $url | relURL }}{{ end -}}
+{{- if not .PlainText }}{{ errorf "%s: image alt text is required" .Page.File.Path }}{{ end -}}
+<img src="{{ $url }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">

@@ -1,0 +1,2 @@
+{{- $opts := dict "displayMode" (eq .Type "block") "output" "mathml" "macros" site.Data.math "throwOnError" true -}}
+{{- if eq .Type "block" }}<div class="math-block" tabindex="0" role="region" aria-label="{{ i18n "equation" }}">{{ transform.ToMath .Inner $opts }}</div>{{ else }}{{ transform.ToMath .Inner $opts }}{{ end -}}

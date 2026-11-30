@@ -1,0 +1,11 @@
+{{ $context := . }}
+{{ range partial "navigation-items.html" . }}
+  {{ $item := . }}
+  {{ if $context.Params.commonHome }}
+    {{ if ne .config.page "/" }}<span class="paired-nav">
+    {{ range $context.Sites }}{{ $dest := .GetPage $item.config.page }}{{ with $dest }}<a lang="{{ .Language.LanguageCode }}" href="{{ .RelPermalink }}">{{ index $item.config.label .Language.Lang }}</a>{{ end }}{{ end }}
+    </span>{{ end }}
+  {{ else }}
+  <a href="{{ .page.RelPermalink }}"{{ if eq $context.RelPermalink .page.RelPermalink }} aria-current="page"{{ else if in (.config.activeSections | default slice) $context.Section }} aria-current="true"{{ end }}>{{ index .config.label $context.Language.Lang }}</a>
+  {{ end }}
+{{ end }}

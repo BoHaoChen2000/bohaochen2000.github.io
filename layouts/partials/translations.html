@@ -1,0 +1,3 @@
+{{ $translations := slice }}{{ $format := .Params.format | default "full" }}
+{{ range .Translations }}{{ if eq (.Params.format | default "full") $format }}{{ $translations = $translations | append . }}{{ end }}{{ end }}
+{{ return $translations }}

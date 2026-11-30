@@ -1,0 +1,5 @@
+{{ $ref := .Get 0 }}
+{{ with .Page.GetPage $ref }}
+  {{ if eq . $.Page }}{{ errorf "%s: cannot include its own content" $.Page.Path }}{{ end }}
+  {{ .Content }}
+{{ else }}{{ errorf "%s: included page %q not found" .Page.Path $ref }}{{ end }}

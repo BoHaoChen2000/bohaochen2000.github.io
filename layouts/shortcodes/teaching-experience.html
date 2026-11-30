@@ -1,0 +1,14 @@
+{{ $page := .Page }}
+{{ $courses := partial "section-pages.html" (dict "page" $page "section" "teaching") }}
+{{ with $courses }}
+<h2 id="teaching-assistant-experience">{{ ($page.Site.GetPage "teaching").Title }}</h2>
+<ul class="teaching-experience">
+  {{ range . }}
+  {{ $course := . }}
+  <li><a lang="{{ .Language.LanguageCode }}" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ with .Description }}<br><span lang="{{ $course.Language.LanguageCode }}">{{ . }}</span>{{ end }}
+    {{ if ne .Language.Lang $page.Language.Lang }}<br><span class="original-label">{{ i18n "readOriginal" }} · {{ i18n (printf "lang_%s" .Language.Lang) }}</span>{{ end }}
+  </li>
+  {{ end }}
+</ul>
+{{ end }}

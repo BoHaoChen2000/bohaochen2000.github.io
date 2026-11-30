@@ -1,0 +1,30 @@
+{
+  "identityFactLanguages": ["en"],
+  "blocks": [
+    {
+      "id": "research",
+      "title": {
+        "en": "Selected Research",
+        "zh": "研究選輯"
+      },
+      "items": [
+        "research-experience"
+      ],
+      "publications": [
+        "masters-thesis-2025"
+      ]
+    },
+    {
+      "id": "selected",
+      "title": {
+        "en": "Selected Works",
+        "zh": "作品選輯"
+      },
+      "items": [
+        "writing-na-wan-de-yue-guang",
+        "writing-zhufu"
+      ],
+      "publications": []
+    }
+  ]
+}

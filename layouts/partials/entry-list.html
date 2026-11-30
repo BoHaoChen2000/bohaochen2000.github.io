@@ -1,0 +1,12 @@
+{{ $context := .context }}
+<ol class="entry-list">
+{{ range .pages }}
+  {{ $entry := . }}
+  <li{{ if .Params.fixture }} data-fixture="true"{{ end }}>
+    <div class="entry-meta">{{ if not .Date.IsZero }}{{ partial "date.html" (dict "date" .Date "lang" $context.Language.Lang) }}{{ end }}<span>{{ i18n (printf "lang_%s" .Language.Lang) }}</span>{{ with .Params.format }}<span>{{ i18n (printf "format_%s" .) }}</span>{{ end }}{{ if .Params.archived }}<span>{{ i18n "archived" }}</span>{{ end }}{{ with .Params.term }}<span>{{ . }}</span>{{ end }}</div>
+    <h3><a lang="{{ .Language.LanguageCode }}" href="{{ .RelPermalink }}">{{ .Title }}</a><span class="entry-arrow" aria-hidden="true">↗</span></h3>
+    {{ with .Description }}<p lang="{{ $entry.Language.LanguageCode }}">{{ . }}</p>{{ end }}
+    {{ if ne .Language.Lang $context.Language.Lang }}<span class="original-label">{{ i18n "readOriginal" }} · {{ i18n (printf "lang_%s" .Language.Lang) }}</span>{{ end }}
+  </li>
+{{ end }}
+</ol>

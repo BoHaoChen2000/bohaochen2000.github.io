@@ -1,0 +1,4 @@
+{{ $text := index .values .page.Language.Lang }}
+{{ $lang := .page.Language.Lang }}{{ $code := .page.Language.LanguageCode }}
+{{ if not $text }}{{ range .page.Sites }}{{ if not $text }}{{ with index $.values .Language.Lang }}{{ $text = . }}{{ end }}{{ if $text }}{{ $lang = .Language.Lang }}{{ $code = .Language.LanguageCode }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{ return (dict "text" $text "lang" $lang "code" $code "fallback" (ne $lang .page.Language.Lang)) }}

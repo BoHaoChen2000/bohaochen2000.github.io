@@ -1,0 +1,120 @@
+[
+  {
+    "id": "fixture-journal",
+    "publish": true,
+    "fixture": true,
+    "title": "LOCAL FIXTURE — journal record, not a real publication",
+    "authors": [
+      "Test Author A",
+      "Test Author B"
+    ],
+    "year": 2026,
+    "kind": "journal",
+    "status": "published",
+    "venue": "Technical test only",
+    "links": {
+      "url": "https://gohugo.io/",
+      "pdf": "fixtures/sample-cv.pdf"
+    },
+    "notes": {
+      "en": "Not a real academic record.",
+      "zh": "並非真實學術成果。"
+    },
+    "bibtex": "@misc{fixture,\n  title = {LOCAL FIXTURE: Not a real publication},\n  year = {2026}\n}"
+  },
+  {
+    "id": "fixture-preprint",
+    "publish": true,
+    "fixture": true,
+    "title": "LOCAL FIXTURE — preprint record, not a real publication",
+    "authors": [
+      "Test Author A",
+      "Test Author B"
+    ],
+    "year": 2026,
+    "kind": "preprint",
+    "status": "preprint",
+    "venue": "Technical test only",
+    "links": {},
+    "notes": {
+      "en": "Not a real academic record.",
+      "zh": "並非真實學術成果。"
+    }
+  },
+  {
+    "id": "fixture-thesis",
+    "publish": true,
+    "fixture": true,
+    "title": "LOCAL FIXTURE — thesis record, not a real publication",
+    "authors": [
+      "Test Author A",
+      "Test Author B"
+    ],
+    "year": 2026,
+    "kind": "thesis",
+    "status": "completed",
+    "venue": "Technical test only",
+    "links": {},
+    "notes": {
+      "en": "Not a real academic record.",
+      "zh": "並非真實學術成果。"
+    }
+  },
+  {
+    "id": "fixture-talk",
+    "publish": true,
+    "fixture": true,
+    "title": "LOCAL FIXTURE — talk record, not a real publication",
+    "authors": [
+      "Test Author A",
+      "Test Author B"
+    ],
+    "year": 2026,
+    "kind": "talk",
+    "status": "presented",
+    "venue": "Technical test only",
+    "links": {},
+    "notes": {
+      "en": "Not a real academic record.",
+      "zh": "並非真實學術成果。"
+    }
+  },
+  {
+    "id": "fixture-poster",
+    "publish": true,
+    "fixture": true,
+    "title": "LOCAL FIXTURE — poster record, not a real publication",
+    "authors": [
+      "Test Author A",
+      "Test Author B"
+    ],
+    "year": 2026,
+    "kind": "poster",
+    "status": "presented",
+    "venue": "Technical test only",
+    "links": {},
+    "notes": {
+      "en": "Not a real academic record.",
+      "zh": "並非真實學術成果。"
+    }
+  },
+  {
+    "id": "fixture-project",
+    "publish": true,
+    "fixture": true,
+    "title": "LOCAL FIXTURE — project record, not a real publication",
+    "authors": [
+      "Test Author A",
+      "Test Author B"
+    ],
+    "year": 2026,
+    "kind": "project",
+    "status": "ongoing",
+    "venue": "Technical test only",
+    "links": {},
+    "notes": {
+      "en": "Not a real academic record.",
+      "zh": "並非真實學術成果。"
+    }
+  }
+]

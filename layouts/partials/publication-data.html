@@ -1,0 +1,3 @@
+{{ $all := where .Site.Data.publications "publish" true }}
+{{ if .Site.Params.preview }}{{ with .Site.Data.fixture_publications }}{{ $all = $all | append . }}{{ end }}{{ end }}
+{{ return $all }}

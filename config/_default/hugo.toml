@@ -1,0 +1,77 @@
+baseURL = 'https://example.invalid/'
+title = 'Academic & Personal'
+timeZone = 'Asia/Taipei'
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = true
+disableDefaultLanguageRedirect = true
+
+enableRobotsTXT = true
+enableGitInfo = false
+summaryLength = 0
+disableHugoGeneratorInject = true
+disableKinds = ['rss']
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+[languages.en]
+languageCode = 'en'
+languageName = 'English'
+contentDir = 'content/en'
+weight = 1
+[languages.en.params]
+researchLabel = 'Research Interest:'
+
+[languages.zh]
+title = '學術與個人網站'
+languageCode = 'zh-Hant'
+languageName = '繁體中文'
+contentDir = 'content/zh'
+weight = 2
+[languages.zh.params]
+researchLabel = '研究方向：'
+
+[outputs]
+home = ['HTML']
+section = ['HTML']
+
+[permalinks.page]
+research = '/research/:slug/'
+teaching = '/teaching/:slug/'
+writing = '/writing/:slug/'
+notes = '/notes/:slug/'
+
+[frontmatter]
+lastmod = ['lastmod', 'date']
+
+[markup.goldmark.extensions.typographer]
+disable = true
+
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['\[', '\]'], ['$$', '$$']]
+inline = [['\(', '\)']]
+
+[markup.highlight]
+style = 'friendly'
+noClasses = false
+
+[markup.goldmark.renderer]
+unsafe = false
+
+[params]
+preview = false
+
+[caches]
+[caches.assets]
+dir = ':cacheDir/assets'
+[caches.misc]
+dir = ':cacheDir/misc'
+
+[module.hugoVersion]
+min = '0.150.1'
+max = '0.150.1'
+
+[taxonomies]
+topic = "topics"

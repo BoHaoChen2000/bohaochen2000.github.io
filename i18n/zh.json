@@ -1,0 +1,311 @@
+{
+  "home": {
+    "other": "首頁"
+  },
+  "research": {
+    "other": "研究"
+  },
+  "teaching": {
+    "other": "教學"
+  },
+  "writing": {
+    "other": "創作"
+  },
+  "notes": {
+    "other": "筆記"
+  },
+  "about": {
+    "other": "關於"
+  },
+  "skip": {
+    "other": "跳至主要內容"
+  },
+  "navigation": {
+    "other": "主要導覽"
+  },
+  "language": {
+    "other": "介面語言"
+  },
+  "preview": {
+    "other": "本機預覽"
+  },
+  "previewNotice": {
+    "other": "本機預覽 · 尚未發布"
+  },
+  "footerNote": {
+    "other": "研究與書寫，還有未完的提問。"
+  },
+  "siteMark": {
+    "other": "柏葉圖示"
+  },
+  "siteWordmark": {
+    "other": "{{ .Name }}的個人網站"
+  },
+  "subscribe": {
+    "other": "訂閱"
+  },
+  "backTop": {
+    "other": "回到頁首"
+  },
+  "homeEyebrow": {
+    "other": "思考與表達的空間"
+  },
+  "heroOne": {
+    "other": "研究與書寫，"
+  },
+  "heroTwo": {
+    "other": "還有"
+  },
+  "heroThree": {
+    "other": "未完的提問。"
+  },
+  "homeIntro": {
+    "other": "這裡收錄研究、學術成果、教學、文學創作與筆記，讓不同形式的思考各有安放之處。"
+  },
+  "aboutLink": {
+    "other": "關於與背景"
+  },
+  "explore": {
+    "other": "從這裡開始"
+  },
+  "researchIntro": {
+    "other": "研究方向、學術成果與交流。"
+  },
+  "teachingIntro": {
+    "other": "課程、公開教材與學習資源。"
+  },
+  "writingIntro": {
+    "other": "保留原文語氣的文學創作。"
+  },
+  "notesIntro": {
+    "other": "想法、觀察與持續修訂的記錄。"
+  },
+  "languagesNote": {
+    "other": "支援繁體中文與 English。個別文章可能僅提供原文。"
+  },
+  "fromCollection": {
+    "other": "收錄於此"
+  },
+  "selected": {
+    "other": "精選內容"
+  },
+  "noSelected": {
+    "other": "確認公開的精選內容將呈現於此。"
+  },
+  "pendingTitle": {
+    "other": "網站已備妥，等待你的內容。"
+  },
+  "pendingCopy": {
+    "other": "待提供顯示姓名、兩語簡介、欲公開的聯絡方式或 CV，以及首批作品。下列連結僅供檢查排版，不代表個人經歷或作品。"
+  },
+  "readingSample": {
+    "other": "中文長文排版樣本"
+  },
+  "mathSample": {
+    "other": "學術與公式排版樣本"
+  },
+  "collection": {
+    "other": "內容目錄"
+  },
+  "profile": {
+    "other": "個人簡介"
+  },
+  "noBio": {
+    "other": "目前尚未公開個人簡介。"
+  },
+  "cvContact": {
+    "other": "聯絡"
+  },
+  "noContact": {
+    "other": "目前尚未提供公開聯絡方式或 CV。"
+  },
+  "downloadCV": {
+    "other": "下載 CV（PDF）"
+  },
+  "contact": {
+    "other": "電子郵件"
+  },
+  "researchEntries": {
+    "other": "研究方向"
+  },
+  "teachingEntries": {
+    "other": "歷年課程"
+  },
+  "writingEntries": {
+    "other": "作品目錄"
+  },
+  "notesEntries": {
+    "other": "筆記目錄"
+  },
+  "researchEmpty": {
+    "other": "研究介紹公開後將列於此處。"
+  },
+  "teachingEmpty": {
+    "other": "目前尚未公開課程或教材。"
+  },
+  "writingEmpty": {
+    "other": "目前尚未在此公開創作。"
+  },
+  "notesEmpty": {
+    "other": "目前尚未公開筆記。"
+  },
+  "publications": {
+    "other": "學術成果"
+  },
+  "publicationsEmpty": {
+    "other": "目前尚未公開學術成果條目。"
+  },
+  "lang_en": {
+    "other": "英文"
+  },
+  "lang_zh": {
+    "other": "繁體中文"
+  },
+  "readOriginal": {
+    "other": "閱讀原文"
+  },
+  "only_en": {
+    "other": "這篇文章目前僅有英文原文。"
+  },
+  "only_zh": {
+    "other": "這篇文章目前僅有繁體中文原文。"
+  },
+  "sectionNotTranslation": {
+    "other": "其他語言連結會前往該語言的欄目目錄，並非本文譯文。"
+  },
+  "publishedOn": {
+    "other": "本站發布"
+  },
+  "updatedOn": {
+    "other": "修訂"
+  },
+  "originalPublication": {
+    "other": "原始發表："
+  },
+  "role": {
+    "other": "角色："
+  },
+  "contents": {
+    "other": "本頁目錄"
+  },
+  "fixtureNotice": {
+    "other": "本機測試樣本 — 僅供排版驗收，不是作者作品或經歷；正式輸出不包含此頁。"
+  },
+  "readExternal": {
+    "other": "前往原始發表頁"
+  },
+  "backTo": {
+    "other": "回到"
+  },
+  "format_full": {
+    "other": "本站全文"
+  },
+  "format_introduction": {
+    "other": "作品介紹"
+  },
+  "format_external": {
+    "other": "外部發表連結"
+  },
+  "equation": {
+    "other": "公式，可視需要橫向捲動"
+  },
+  "table": {
+    "other": "表格，可視需要橫向捲動"
+  },
+  "kind_journal": {
+    "other": "期刊論文"
+  },
+  "kind_preprint": {
+    "other": "預印本"
+  },
+  "kind_thesis": {
+    "other": "學位論文"
+  },
+  "kind_talk": {
+    "other": "演講"
+  },
+  "kind_poster": {
+    "other": "海報"
+  },
+  "kind_project": {
+    "other": "進行中研究"
+  },
+  "status_published": {
+    "other": "已發表"
+  },
+  "status_accepted": {
+    "other": "已接受"
+  },
+  "status_submitted": {
+    "other": "已投稿"
+  },
+  "status_preprint": {
+    "other": "預印本"
+  },
+  "status_ongoing": {
+    "other": "進行中"
+  },
+  "status_presented": {
+    "other": "已報告"
+  },
+  "status_completed": {
+    "other": "已完成"
+  },
+  "link_doi": {
+    "other": "DOI"
+  },
+  "link_arxiv": {
+    "other": "arXiv"
+  },
+  "link_url": {
+    "other": "發表頁面"
+  },
+  "link_pdf": {
+    "other": "PDF"
+  },
+  "link_code": {
+    "other": "程式碼"
+  },
+  "link_bibtex": {
+    "other": "下載 BibTeX"
+  },
+  "commonHome": {
+    "other": "首頁"
+  },
+  "entries": {
+    "other": "內容目錄"
+  },
+  "emptyEntries": {
+    "other": "目前尚無公開內容。"
+  },
+  "topics": {
+    "other": "主題"
+  },
+  "related": {
+    "other": "相關內容"
+  },
+  "archived": {
+    "other": "已封存"
+  },
+  "sample": {
+    "other": "本機樣本"
+  },
+  "links": {
+    "other": "連結與資源"
+  },
+  "format_summary": {
+    "other": "僅提供介紹"
+  },
+  "originalText": {
+    "other": "原文"
+  },
+  "author": {
+    "other": "作者："
+  },
+  "workDate": {
+    "other": "日期"
+  },
+  "allRightsReserved": {
+    "other": "保留所有權利。"
+  }
+}

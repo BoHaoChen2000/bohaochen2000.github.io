@@ -1,0 +1,4 @@
+{{ $all := partial "publication-data.html" . }}
+<section id="publications" aria-labelledby="publications-title"><div class="section-heading"><h2 id="publications-title">{{ i18n "publications" }}</h2></div>
+{{ if $all }}{{ partial "publication-list.html" (dict "entries" $all "context" .) }}{{ else }}<p class="empty-state">{{ i18n "publicationsEmpty" }}</p>{{ end }}
+</section>

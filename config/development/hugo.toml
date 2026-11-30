@@ -1,0 +1,32 @@
+[params]
+preview = true
+
+[[module.mounts]]
+source = 'content/en'
+target = 'content'
+lang = 'en'
+[[module.mounts]]
+source = 'tests/fixtures/content/en'
+target = 'content'
+lang = 'en'
+[[module.mounts]]
+source = 'content/zh'
+target = 'content'
+lang = 'zh'
+[[module.mounts]]
+source = 'tests/fixtures/content/zh'
+target = 'content'
+lang = 'zh'
+[[module.mounts]]
+source = 'tests/fixtures/static'
+target = 'static'
+[[module.mounts]]
+source = 'static'
+target = 'static'
+
+[[module.mounts]]
+source = 'data'
+target = 'data'
+[[module.mounts]]
+source = 'tests/fixtures/data'
+target = 'data'

@@ -1,0 +1,4 @@
+baseURL = 'https://bohaochen2000.github.io/'
+
+# Public topic indexes are disabled until the author chooses to use them.
+disableKinds = ['rss', 'taxonomy', 'term']

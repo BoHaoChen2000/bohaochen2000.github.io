@@ -1,0 +1,28 @@
+{
+  "fixture": true,
+  "publish_ready": false,
+  "name": {
+    "en": "Name pending",
+    "zh": "姓名待確認"
+  },
+  "role": {
+    "en": "Academic role pending",
+    "zh": "學術身分待確認"
+  },
+  "affiliation": {
+    "en": "Affiliation pending",
+    "zh": "所屬機構待確認"
+  },
+  "research": {
+    "en": "Research directions and a short academic introduction belong here. This local specimen demonstrates the layout without asserting a biography.",
+    "zh": "此處呈現研究方向與簡短學術介紹。目前為隔離的本機排版樣本，不代表真實個人經歷。"
+  },
+  "intro": {
+    "en": "LOCAL FIXTURE — identity preview only.",
+    "zh": "本機測試樣本 — 僅供個人資料排版驗收。"
+  },
+  "email": "",
+  "cv": "",
+  "cvLanguage": "",
+  "links": []
+}

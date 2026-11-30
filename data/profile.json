@@ -1,0 +1,27 @@
+{
+  "publish_ready": true,
+  "name": {
+    "en": "BO-HAO CHEN",
+    "zh": "陳柏豪"
+  },
+  "intro": {
+    "en": "",
+    "zh": ""
+  },
+  "affiliation": {
+    "en": "Department of Physics, National Taiwan University",
+    "zh": "國立臺灣大學物理學系"
+  },
+  "email": "d14222007@ntu.edu.tw",
+  "cv": "",
+  "links": [],
+  "role": {
+    "en": "Ph.D. Student",
+    "zh": "博士生（在學）"
+  },
+  "research": {
+    "en": "Condensed Matter Theory; Non-Hermitian Physics and Open Quantum Systems; Conformal Field Theory and Applications; Quantum Many Body and Strong Correlated Systems",
+    "zh": ""
+  },
+  "cvLanguage": ""
+}

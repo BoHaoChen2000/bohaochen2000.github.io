@@ -1,0 +1,5 @@
+{{ $profile := .Site.Data.profile }}
+{{ if and .Site.Params.preview (not (or $profile.name.en $profile.name.zh)) }}
+  {{ with .Site.Data.fixture_profile }}{{ $profile = . }}{{ end }}
+{{ end }}
+{{ return $profile }}

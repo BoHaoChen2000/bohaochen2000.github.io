@@ -1,0 +1,14 @@
+{{ if not .Params.commonHome }}
+{{ $page := . }}{{ $home := partial "common-home-page.html" . }}
+<nav class="language-nav" aria-label="{{ i18n "language" }}">
+{{ range .Sites }}
+  {{ if eq .Language.Lang $page.Language.Lang }}<span lang="{{ .Language.LanguageCode }}" aria-current="true">{{ .Language.LanguageName }}</span>
+  {{ else }}
+    {{ $target := false }}{{ $lang := .Language.Lang }}
+    {{ range partial "translations.html" $page }}{{ if eq .Language.Lang $lang }}{{ $target = . }}{{ end }}{{ end }}
+    {{ if $target }}<a lang="{{ .Language.LanguageCode }}" hreflang="{{ .Language.LanguageCode }}" href="{{ $target.RelPermalink }}">{{ .Language.LanguageName }}</a>
+    {{ else }}{{ $section := partial "section-destination.html" (.GetPage $page.Section | default $home) }}<a lang="{{ .Language.LanguageCode }}" href="{{ $section.url }}" title="{{ i18n "sectionNotTranslation" }}">{{ .Language.LanguageName }} · {{ $section.page.Title }}</a>{{ end }}
+  {{ end }}
+{{ end }}
+</nav>
+{{ end }}

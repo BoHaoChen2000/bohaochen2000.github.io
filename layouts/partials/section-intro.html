@@ -1,0 +1,8 @@
+{{ $original := . }}
+{{ if not .Content }}{{ range .Translations }}{{ if and (not $original.Content) .Content }}{{ $original = . }}{{ end }}{{ end }}{{ end }}
+{{ with $original.Content }}
+<div class="section-intro">
+  {{ if ne $original.Language.Lang $.Language.Lang }}<p class="original-label">{{ i18n "originalText" }} · {{ i18n (printf "lang_%s" $original.Language.Lang) }}</p>{{ end }}
+  <div class="prose" lang="{{ $original.Language.LanguageCode }}">{{ . }}</div>
+</div>
+{{ end }}

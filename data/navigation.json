@@ -1,0 +1,46 @@
+[
+  {
+    "page": "/",
+    "label": {
+      "en": "Home",
+      "zh": "首頁"
+    }
+  },
+  {
+    "page": "academic",
+    "label": {
+      "en": "Academic",
+      "zh": "學術"
+    },
+    "activeSections": ["research", "teaching"]
+  },
+  {
+    "page": "writing",
+    "label": {
+      "en": "Writing",
+      "zh": "創作"
+    }
+  },
+  {
+    "page": "projects",
+    "label": {
+      "en": "Projects",
+      "zh": "專案"
+    },
+    "whenContent": true
+  },
+  {
+    "page": "notes",
+    "label": {
+      "en": "Notes",
+      "zh": "筆記"
+    }
+  },
+  {
+    "page": "about",
+    "label": {
+      "en": "About",
+      "zh": "關於"
+    }
+  }
+]

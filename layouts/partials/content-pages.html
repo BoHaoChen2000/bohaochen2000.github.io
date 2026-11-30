@@ -1,0 +1,10 @@
+{{/* Current-language versions first; keep introductions separate from full texts. */}}
+{{ $pages := slice }}{{ $seen := slice }}{{ $context := . }}
+{{ $sites := slice .Site }}{{ range .Sites }}{{ if ne .Language.Lang $context.Language.Lang }}{{ $sites = $sites | append . }}{{ end }}{{ end }}
+{{ range $sites }}{{ range .RegularPages }}
+  {{ if not .Params.commonHome }}
+    {{ $key := printf "%s:%s" .TranslationKey (.Params.format | default "full") }}
+    {{ if not (in $seen $key) }}{{ $pages = $pages | append . }}{{ $seen = $seen | append $key }}{{ end }}
+  {{ end }}
+{{ end }}{{ end }}
+{{ return $pages }}

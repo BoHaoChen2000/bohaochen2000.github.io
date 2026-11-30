@@ -1,0 +1,7 @@
+{{ if and .IsPage (not .Params.commonHome) }}
+  {{ if not .Title }}{{ errorf "%s: title is required" .Path }}{{ end }}
+  {{ if not (or .Description .Plain) }}{{ errorf "%s: provide a description or body" .Path }}{{ end }}
+  {{ range .Params.topics }}{{ if not (findRE `^[a-z0-9]+(?:-[a-z0-9]+)*$` .) }}{{ errorf "Topic IDs use lowercase letters, digits and hyphens: %s" . }}{{ end }}{{ end }}
+  {{ range .Params.links }}{{ if or (not .label) (not .url) }}{{ errorf "Each resource link requires label and url" }}{{ end }}{{ if not (findRE `^(https?://|/|[a-zA-Z0-9])` .url) }}{{ errorf "Unsupported resource URL: %s" .url }}{{ end }}{{ if findRE `^[a-zA-Z]+:` .url }}{{ if not (findRE `^https?://` .url) }}{{ errorf "Resource URLs must use http(s) or a site path" }}{{ end }}{{ end }}{{ end }}
+  {{ if .Params.featured }}{{ $found := false }}{{ $id := .Params.homeBlock | default "selected" }}{{ range .Site.Data.home.blocks }}{{ if eq .id $id }}{{ $found = true }}{{ end }}{{ end }}{{ if not $found }}{{ errorf "Unknown homeBlock: %s" $id }}{{ end }}{{ end }}
+{{ end }}

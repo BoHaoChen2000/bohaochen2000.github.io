@@ -1,0 +1,34 @@
+{{ $profile := partial "profile.html" . }}{{ $page := . }}{{ $mixed := .Params.commonHome }}
+{{ $homeNames := slice }}{{ with $profile.name.en }}{{ $homeNames = $homeNames | append . }}{{ end }}{{ with $profile.name.zh }}{{ $homeNames = $homeNames | append . }}{{ end }}
+{{ $factLanguages := .Site.Data.home.identityFactLanguages | default (slice "en" "zh") }}{{ $factSites := slice }}
+{{ range .Sites }}{{ if and (in $factLanguages .Language.Lang) (or $mixed (eq .Language.Lang $page.Language.Lang)) (or (index $profile.role .Language.Lang) (index $profile.affiliation .Language.Lang)) }}{{ $factSites = $factSites | append . }}{{ end }}{{ end }}
+<div class="wrapper professional-home">
+  <section class="identity" aria-labelledby="home-title"{{ if $profile.fixture }} data-fixture="true"{{ end }}>
+    <p class="eyebrow">Academic & Personal{{ if $mixed }} · <span lang="zh-Hant">學術與個人作品</span>{{ end }}</p>
+    <h1 id="home-title">{{ if $mixed }}{{ delimit $homeNames " " | default "Academic & Personal" }}{{ else }}{{ index $profile.name .Language.Lang | default .Site.Title }}{{ end }}</h1>
+    {{ with $factSites }}<div class="identity-facts{{ if gt (len .) 1 }} bilingual{{ end }}">
+    {{ range . }}
+      <div lang="{{ .Language.LanguageCode }}" data-profile-language="{{ .Language.Lang }}">
+        {{ with index $profile.role .Language.Lang }}<p class="academic-role">{{ . }}</p>{{ end }}
+        {{ with index $profile.affiliation .Language.Lang }}<p class="affiliation">{{ . }}</p>{{ end }}
+      </div>
+    {{ end }}
+    </div>{{ end }}
+    {{ if or $profile.research.en $profile.research.zh $profile.intro.en $profile.intro.zh }}<div class="research-summary{{ if $mixed }} bilingual{{ end }}">
+    {{ range .Sites }}{{ if or $mixed (eq .Language.Lang $page.Language.Lang) }}
+      {{ $researchLabel := .Params.researchLabel }}
+      <div lang="{{ .Language.LanguageCode }}">{{ with index $profile.research .Language.Lang }}<p>{{ $researchLabel }}</p>{{ partial "research-interests.html" . }}{{ else }}{{ with index $profile.intro .Language.Lang }}<p>{{ . }}</p>{{ end }}{{ end }}</div>
+    {{ end }}{{ end }}
+    </div>{{ end }}
+    {{ if or $profile.cv $profile.email $profile.links }}<div class="identity-actions">
+      {{ partial "contact.html" . }}
+    </div>{{ end }}
+  </section>
+  {{ partial "home-blocks.html" . }}
+  <section class="site-directory" aria-labelledby="directory-title"><h2 id="directory-title">{{ i18n "explore" }}{{ if $mixed }} <span lang="zh-Hant">／站內目錄</span>{{ end }}</h2>
+    <div class="directory-grid">{{ range partial "navigation-items.html" . }}{{ if ne .config.page "/" }}{{ $item := . }}
+      <div class="directory-item">{{ if $mixed }}{{ $first := true }}{{ range $page.Sites }}{{ with .GetPage $item.config.page }}{{ if not $first }}<span class="directory-separator" aria-hidden="true">｜</span>{{ end }}<a lang="{{ .Language.LanguageCode }}" href="{{ .RelPermalink }}">{{ index $item.config.label .Language.Lang }}</a>{{ $first = false }}{{ end }}{{ end }}
+      {{ else }}<a href="{{ .page.RelPermalink }}">{{ index .config.label $page.Language.Lang }}</a>{{ with .page.Description }}<p>{{ . }}</p>{{ end }}{{ end }}</div>
+    {{ end }}{{ end }}</div>
+  </section>
+</div>
