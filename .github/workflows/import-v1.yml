@@ -1,0 +1,52 @@
+name: Import reviewed v1.0 sources (one time)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import:
+    if: github.repository == 'BoHaoChen2000/bohaochen2000.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Verify and import reviewed archive
+        shell: python
+        run: |
+          import hashlib, os, pathlib, shutil, subprocess, tarfile, tempfile
+          root = pathlib.Path.cwd()
+          payload = root / "v1.0-source.tar.gz"
+          assert hashlib.sha256(payload.read_bytes()).hexdigest() == "00b8efdb437209ab7b071b333d4e9f4a587cc8c2689b225a83bbf13e8e72dbec"
+          tracked = set(subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")[:-1])
+          assert tracked == {"v1.0-source.tar.gz", ".github/workflows/import-v1.yml"}, tracked
+          subprocess.run(["git", "fetch", "origin", "main"], check=True)
+          assert subprocess.check_output(["git", "rev-parse", "origin/main"]).decode().strip() == os.environ["GITHUB_SHA"], "Remote changed; stop without overwriting"
+          with tempfile.TemporaryDirectory(dir=os.environ["RUNNER_TEMP"]) as tmp:
+              destination = pathlib.Path(tmp)
+              with tarfile.open(payload) as archive:
+                  members = archive.getmembers()
+                  assert len(members) == 128
+                  names = [m.name for m in members]
+                  assert len(set(names)) == len(names)
+                  for m in members:
+                      p = pathlib.PurePosixPath(m.name)
+                      assert m.isfile() and not p.is_absolute() and ".." not in p.parts
+                      assert p.parts[0] not in {".git", ".github"}
+                      assert not (root / p).exists(), "Existing file would be overwritten"
+                  archive.extractall(destination, filter="data")
+              for name in names:
+                  target = root / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(destination / name, target)
+              subprocess.run(["git", "add", "--"] + names, check=True)
+          subprocess.run(["git", "rm", "--", "v1.0-source.tar.gz"], check=True)
+          for field, fmt in (("user.name", "%an"), ("user.email", "%ae")):
+              value = subprocess.check_output(["git", "log", "-1", "--format=" + fmt]).decode().strip()
+              assert value
+              subprocess.run(["git", "config", "--local", field, value], check=True)
+          subprocess.run(["git", "diff", "--cached", "--stat"], check=True)
+          subprocess.run(["git", "commit", "-m", "Import reviewed v1.0 website sources"], check=True)
+          subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)
