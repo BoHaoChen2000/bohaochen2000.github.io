@@ -387,6 +387,10 @@ p+p {
 .section-intro {
   margin-bottom:45px;
 }
+#teaching > .section-intro,
+#teaching-assistant-experience + .section-intro {
+  margin-bottom:0;
+}
 .collection-parent {
   display:inline-block;
   margin-bottom:24px;

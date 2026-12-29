@@ -2,7 +2,7 @@
 title: "Quantum Mechanics I"
 slug: quantum-mechanics-i-2026-fall
 translationKey: teaching-quantum-mechanics-i-2026-fall
-description: "Department of Physics, NTU. Phys7015, Graduate-level course, Fall 2026."
+description: "Department of Physics, NTU. Phys7014, Graduate-level course (EMI), Fall 2026."
 draft: false
 placeholder: false
 format: full
@@ -13,4 +13,4 @@ role: "Teaching Assistant"
 
 Department of Physics, NTU.
 
-Phys7015, Graduate-level course, Fall 2026.
+Phys7014, Graduate-level course (EMI), Fall 2026.

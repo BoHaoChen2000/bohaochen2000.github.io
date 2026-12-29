@@ -1,7 +1,10 @@
 {{ $page := .Page }}
+{{ $teaching := $page.Site.GetPage "teaching" }}
 {{ $courses := partial "section-pages.html" (dict "page" $page "section" "teaching") }}
+{{ if and $teaching (or $courses $teaching.Content) }}
+<h2 id="teaching-assistant-experience">{{ $teaching.Title }}</h2>
+{{ partial "section-intro.html" $teaching }}
 {{ with $courses }}
-<h2 id="teaching-assistant-experience">{{ ($page.Site.GetPage "teaching").Title }}</h2>
 <ul class="teaching-experience">
   {{ range . }}
   {{ $course := . }}
@@ -11,4 +14,5 @@
   </li>
   {{ end }}
 </ul>
+{{ end }}
 {{ end }}

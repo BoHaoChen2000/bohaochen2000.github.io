@@ -98,8 +98,11 @@ def run_revision_checks(root, commands):
             about = (out / lang / 'about/index.html').read_text()
             heading = 'Teaching Assistant Experience' if lang == 'en' else '教學助理經歷'
             assert heading in academic and heading in about
-            assert 'Qualified' not in academic + about + (out / lang / 'teaching/index.html').read_text()
-            courses = re.findall(r'<h3><a[^>]+href="([^"]+)"', (out / lang / 'teaching/index.html').read_text())
+            teaching = (out / lang / 'teaching/index.html').read_text()
+            intro = re.search(r'<div class="prose" lang="[^"]+">(.*?)</div>', teaching, re.S)
+            assert intro and all(page.count(intro.group(1)) == 1 for page in (academic, about))
+            assert 'EMI' in intro.group(1) and '<table' not in intro.group(1)
+            courses = re.findall(r'<h3><a[^>]+href="([^"]+)"', teaching)
             assert all(about.count('href="' + href + '"') == 1 for href in courses)
             if lang == 'en':
                 assert '>Research Experience</h2>' in about

@@ -22,3 +22,6 @@ related: [teaching-mechanics-i-2026-fall]
 - [Week 10 — Liouville’s Theorem: What a Hamiltonian Flow Preserves](/files/teaching/mechanics-i-2026-fall/Mechanics_Recitation_Week10.pdf)
 - [Week 11 — Relativistic Charged Particles: Conserved Momentum, Orbit Centers, and Gauge](/files/teaching/mechanics-i-2026-fall/Mechanics_Recitation_Week11.pdf)
 - [Week 12 — Why Doesn’t the Solar System Fall Apart? LRL Vectors and Many-Body Orbital Stability](/files/teaching/mechanics-i-2026-fall/Mechanics_Recitation_Week12.pdf)
+- [Week 13 — Why Are Many-Body Problems Hard? Degrees of Freedom, Symmetry, and Solvability](/files/teaching/mechanics-i-2026-fall/Mechanics_Recitation_Week13.pdf)
+- [Week 14 — More Is Different: Symmetric Laws, Collective Order, and Broken Symmetry](/files/teaching/mechanics-i-2026-fall/Mechanics_Recitation_Week14.pdf)
+- [Week 15 — How Do We Understand Physics?](/files/teaching/mechanics-i-2026-fall/Mechanics_Recitation_Week15.pdf)
